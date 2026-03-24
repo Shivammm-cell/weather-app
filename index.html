@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App </title>
+    <link href="https://pro.fontawesome.com/releases/v6.0.0-beta3/css/all.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    :root {
+        --bg-color1: #212529;
+        --bg-color2: #2a2b2d;
+        --aqi-1: #d4e157;
+        --aqi-2: #ffee58;
+        --aqi-3: #ffca28;
+        --aqi-4: #ff7043;
+        --aqi-5: #ef5350;
+
+
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--bg-color1);
+        color: #fff;
+        font-family: sans-serif;
+        padding: 0 15px;
+
+    }
+
+    hr {
+        margin-bottom: 10px;
+    }
+
+    .header {
+        position: sticky;
+        top: 0;
+        background-color: var(--bg-color1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        padding: 15px 0;
+
+        & #city_input {
+            background-color: var(--bg-color2);
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 25px;
+            color: #fff;
+
+            &:focus {
+                outline: none;
+            }
+        }
+
+        & #searchBtn {
+            border: none;
+            font-size: 16px;
+            padding: 12px;
+            border-radius: 25px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        & #locationBtn {
+            border: none;
+            font-size: 16px;
+            padding: 12px;
+            border-radius: 25px;
+            background-color: #ea6e4b;
+            cursor: pointer;
+
+        }
+    }
+
+    .card {
+        background-color: var(--bg-color2);
+        padding: 15px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+
+        & p {
+            font-size: 14px;
+            color: #999;
+        }
+
+        & h2 {
+            font-size: 32px;
+            font-weight: 500px;
+
+        }
+    }
+
+    .weather-data {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+
+        & .weather-left {
+            grid-column: span 1;
+
+            & .current-weather {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                &h2 {
+                    margin: 7px 0;
+                }
+
+                & p {
+                    color: #fff;
+                }
+            }
+
+            & .card-footer p {
+                font-size: 14px;
+                margin-bottom: 12px;
+            }
+
+            & .forecast-items {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                place-items: center;
+                margin-bottom: 15px;
+
+                & .icons-wrapper {
+                    display: flex;
+                    align-items: center;
+                }
+            }
+        }
+
+        & .weather-right {
+            grid-column: span 3;
+
+            & h2 {
+                margin-bottom: 10px;
+            }
+
+            & .highlights {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                column-gap: 15px;
+
+                & .card:nth-of-type(1),
+                & .card:nth-of-type(2) {
+                    grid-column: span 2;
+                }
+
+                & .card-head {
+                    display: flex;
+                    justify-content: space-between;
+                    margin-bottom: 10px;
+
+                    & .air-index {
+                        color: #000;
+                        padding: 5px 10px;
+                        border-radius: 15px;
+
+                        &.aqi-1 {
+                            background-color: var(--aqi-1);
+                        }
+
+                        &.aqi-2 {
+                            background-color: var(--aqi-2);
+                        }
+
+                        &.aqi-3 {
+                            background-color: var(--aqi-3);
+                        }
+
+                        &.aqi-4 {
+                            background-color: var(--aqi-4);
+                        }
+
+                        &.aqi-5 {
+                            background-color: var(--aqi-5);
+                        }
+                    }
+                }
+
+                & .air-indices {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    place-items: center;
+
+                    & p {
+                        text-align: center;
+
+                    }
+                }
+
+                & .sunrise-sunset {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+
+                    & .item {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+
+                        & h2 {
+                            margin-top: 10px;
+                        }
+                    }
+                }
+
+                & .card-item {
+                    display: flex;
+                    justify-content: space-between;
+                }
+            }
+
+            & .hourly-forecast {
+                display: grid;
+                grid-template-columns: repeat(8, 1fr);
+                column-gap: 10px;
+
+                & .card {
+                    text-align: center;
+                }
+            }
+        }
+    }
+
+    @media(max-width:1100px) {
+        .weather-data {
+            grid-template-columns: repeat(3, 1fr);
+
+            & .weather-right {
+                grid-column: span 2;
+
+                & .highlights {
+                    grid-template-columns: repeat(3, 1fr);
+
+                    & .card:nth-of-type(1) {
+                        grid-column: span 3;
+                    }
+                }
+
+                & .hourly-forecast {
+                    grid-template-columns: repeat(6, 1fr);
+                }
+            }
+        }
+    }
+
+    @media(max-width:1040px) {
+        .weather-data {
+            grid-template-columns: repeat(2, 1fr);
+
+            & .weather-right {
+                grid-column: span 1;
+
+                & .highlights {
+                    grid-template-columns: repeat(2, 1fr);
+
+                    & .card:nth-of-type(1) {
+                        grid-column: span 2;
+                    }
+                }
+
+                & .hourly-forecast {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+            }
+        }
+    }
+
+    @media(max-width:992px) {
+        .weather-data .weather-right .highlights {
+            & .card {
+                grid-column: span 2;
+            }
+
+            & .air-indices {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    }
+
+    @media(max-width:850px) {
+        .weather-data {
+            grid-template-columns: 1fr;
+
+            & .weather-right .highlights {
+
+                & .card:nth-of-type(3),
+                & .card:nth-of-type(4),
+                & .card:nth-of-type(5),
+                & .card:nth-of-type(6),
+                & .card:nth-of-type(7) {
+                    grid-column: span 1;
+                }
+
+                & .air-indices {
+                    grid-template-columns: repeat(5, 1fr);
+                }
+
+            }
+        }
+    }
+
+    @media(max-width:660px) {
+        .header {
+            flex-direction: column;
+
+            & h2 {
+                margin-bottom: 8px;
+            }
+
+            & #city_input,
+            #searchBtn,
+            #locationBtn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    }
+
+    @media(max-width:580px) {
+        .weather-data .weather-right .highlights .air-indices {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    @media(max-width:520px) {
+        .weather-data .weather-right .highlights {
+
+            & .card:nth-of-type(3),
+            & .card:nth-of-type(4),
+            & .card:nth-of-type(5),
+            & .card:nth-of-type(6),
+            & .card:nth-of-type(7) {
+                grid-column: span 2;
+            }
+
+            & .air-indices {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+    }
+
+    @media(max-width:480px) {
+        .weather-data .weather-right .highlights .sunrise-sunset {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width:450px) {
+        .weather-data .weather-right .hourly-forecast {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media(max-width:380px) {
+        .weather-data .weather-right .highlights .air-indices {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Weather</h2>
+            <div class="weather-input">
+
+                <input type="text" name="city" id="city_input" placeholder="Enter City Name">
+                <button type="button" id="searchBtn">
+                    <i class="fa-regular fa-search"></i> Search
+                </button>
+                <button type="button" id="locationBtn">
+                    <i class="bx bx-target-lock"></i> Current Location
+                </button>
+            </div>
+        </div>
+        <div class="weather-data">
+            <div class="weather-left">
+                <div class="card">
+                    <div class="current-weather">
+                        <div class="details">
+                            <p>Now</p>
+                            <h2>__&deg;C </h2>
+                            <p>____</p>
+                        </div>
+                        <div class="weather-icon">
+                            <img src="https://openweathermap.org/img/wn/04d@2x.png" alt="">
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="card-footer">
+                        <p><i class="fa-light fa-calendar"></i>_____</p>
+                        <p><i class="fa-light fa-location-dot"></i>_____</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>5 days Forecast</h2>
+                    <div class="day-forecast">
+                        <div class="forecast-items">
+                            <div class="icons-wrapper">
+                                <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                                <span>___&deg;C</span>
+                            </div>
+                            <p>___</p>
+                            <p>___</p>
+                        </div>
+                        <div class="forecast-items">
+                            <div class="icons-wrapper">
+                                <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                                <span>___&deg;C</span>
+                            </div>
+                            <p>___</p>
+                            <p>___</p>
+                        </div>
+                        <div class="forecast-items">
+                            <div class="icons-wrapper">
+                                <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                                <span>___&deg;C</span>
+                            </div>
+                            <p>___</p>
+                            <p>___</p>
+                        </div>
+                        <div class="forecast-items">
+                            <div class="icons-wrapper">
+                                <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                                <span>___&deg;C</span>
+                            </div>
+                            <p>___</p>
+                            <p>___</p>
+                        </div>
+                        <div class="forecast-items">
+                            <div class="icons-wrapper">
+                                <img src="https://openweathermap.org/img/wn/02d.png" alt="">
+                                <span>___&deg;C</span>
+                            </div>
+                            <p>___</p>
+                            <p>___</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="weather-right">
+                <h2>Today's Highlights</h2>
+                <div class="highlights">
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Air Quality Index</p>
+                            <p class="air-index aqi-5">Good</p>
+                        </div>
+                        <div class="air-indices">
+                            <i class="fa-regular fa-wind fa-3x"></i>
+                            <div class="item">
+                                <p>PM2.5</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>PM10</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>SO2</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>CO</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>NO</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>NO2</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>NH3</p>
+                                <h2>____</h2>
+                            </div>
+                            <div class="item">
+                                <p>O3</p>
+                                <h2>____</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Sunrise & Sunset</p>
+                        </div>
+                        <div class="sunrise-sunset">
+                            <div class="item">
+                                <div class="icon">
+                                    <i class="fa-light fa-sunrise fa-4x"></i>
+                                </div>
+                                <div>
+                                    <p>Sunrise</p>
+                                    <h2>____</h2>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="icon">
+                                    <i class="fa-light fa-sunrise fa-4x"></i>
+                                </div>
+                                <div>
+                                    <p>Sunset</p>
+                                    <h2>____</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Humidity</p>
+                        </div>
+                        <div class="card-item">
+                            <i class="fa-light fa-droplet fa-2x"></i>
+                            <h2 id="humidityVal">____%</h2>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Pressure</p>
+                        </div>
+                        <div class="card-item">
+                            <i class="fa-light fa-compass fa-2x"></i>
+                            <h2 id="pressureVal">____hpa</h2>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Visibility</p>
+                        </div>
+                        <div class="card-item">
+                            <i class="fa-light fa-eye fa-2x"></i>
+                            <h2 id="visibilityVal">____km</h2>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Wind Speed</p>
+                        </div>
+                        <div class="card-item">
+                            <i class="fa-light fa-location-arrow fa-2x"></i>
+                            <h2 id="windspeedVal">____m/s</h2>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <p>Feels Like</p>
+                        </div>
+                        <div class="card-item">
+                            <i class="fa-light fa-temperature-list fa-2x"></i>
+                            <h2 id="feelsVal">____&deg;C</h2>
+                        </div>
+                    </div>
+
+                </div>
+                <h2>Today at</h2>
+                <div class="hourly-forecast">
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                    <div class="card">
+                        <p>9 AM</p>
+                        <img src="https://openweathermap.org/img/wn/04d.png" alt="">
+                        <p>____&deg;C</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const KEY = '64dae39cf02b010a82dcfdfb31f9e5a3';
+        const cityInput = document.getElementById('city_input');
+        const searchBtn = document.getElementById('searchBtn');
+        const locationBtn = document.getElementById('locationBtn');
+
+        searchBtn.addEventListener('click', () => {
+            const city = cityInput.value.trim();
+            if (city) fetchWeatherByCity(city);
+        });
+
+        locationBtn.addEventListener('click', () => {
+            navigator.geolocation.getCurrentPosition(
+                pos => fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude),
+                err => alert('Location not allowed')
+            );
+        });
+
+        async function fetchWeatherByCity(city) {
+            try {
+                const res = await fetch(
+                    `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${KEY}&units=metric`
+                );
+                if (!res.ok) throw new Error('City not found');
+                const data = await res.json();
+                displayCurrent(data);
+                fetchForecast(data.coord.lat, data.coord.lon);
+            } catch (e) {
+                alert(e.message);
+            }
+        }
+
+       async function fetchWeatherByCoords(lat, lon) {
+  try {
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${KEY}&units=metric`
+    );
+    if (!res.ok) throw new Error('Failed to fetch location weather');
+    const data = await res.json();
+    displayCurrent(data);
+    fetchForecast(lat, lon);
+    fetchAQI(lat, lon); 
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+
+        async function fetchForecast(lat, lon) {
+            try {
+                const res = await fetch(
+                    `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${KEY}&units=metric`
+                );
+                const data = await res.json();
+                displayForecast(data);
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function displayCurrent(data) {
+            document.querySelector('.current-weather .details p').textContent = 'Now';
+            document.querySelector('.current-weather .details h2').textContent = `${Math.round(data.main.temp)}°C`;
+            document.querySelector('.current-weather .details').children[2].textContent = data.weather[0].description;
+            document.querySelector('.weather-icon img').src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+            document.querySelector('.card-footer p:first-child').textContent = new Date().toLocaleDateString();
+            document.querySelector('.card-footer p:last-child').textContent = data.name;
+            document.getElementById('humidityVal').textContent = `${data.main.humidity}%`;
+            document.getElementById('pressureVal').textContent = `${data.main.pressure}hPa`;
+            document.getElementById('visibilityVal').textContent = `${(data.visibility / 1000).toFixed(1)}km`;
+            document.getElementById('windspeedVal').textContent = `${data.wind.speed}m/s`;
+            document.getElementById('feelsVal').textContent = `${Math.round(data.main.feels_like)}°C`;
+
+            const sunriseTime = new Date(data.sys.sunrise * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const sunsetTime = new Date(data.sys.sunset * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+
+            const sunriseElem = document.querySelectorAll('.sunrise-sunset .item h2')[0];
+            const sunsetElem = document.querySelectorAll('.sunrise-sunset .item h2')[1];
+
+            sunriseElem.textContent = sunriseTime;
+            sunsetElem.textContent = sunsetTime;
+
+        }
+
+        function displayForecast(data) {
+
+            const daily = data.list.filter(item => item.dt_txt.includes('12:00:00')).slice(0, 5);
+            const slots = document.querySelectorAll('.day-forecast .forecast-items');
+            slots.forEach((slot, i) => {
+                const fd = daily[i];
+                slot.querySelector('img').src = `https://openweathermap.org/img/wn/${fd.weather[0].icon}.png`;
+                slot.querySelector('span').textContent = `${Math.round(fd.main.temp)}°C`;
+                slot.children[1].textContent = new Date(fd.dt_txt).toLocaleDateString('en-US', { weekday: 'short' });
+                slot.children[2].textContent = fd.weather[0].description;
+            });
+
+            const hours = document.querySelectorAll('.hourly-forecast .card');
+            data.list.slice(0, hours.length).forEach((h, i) => {
+                hours[i].querySelector('p').textContent = new Date(h.dt * 1000).toLocaleTimeString('en-US', { hour: 'numeric', hour12: true });
+                hours[i].querySelector('img').src = `https://openweathermap.org/img/wn/${h.weather[0].icon}.png`;
+                hours[i].querySelectorAll('p')[1].textContent = `${Math.round(h.main.temp)}°C`;
+            });
+        }
+        async function fetchAQI(lat, lon) {
+  try {
+    const res = await fetch(
+      `https://api.openweathermap.org/data/2.5/air_pollution?lat=${lat}&lon=${lon}&appid=${KEY}`
+    );
+    const data = await res.json();
+    displayAQI(data.list[0]);
+  } catch (e) {
+    console.error("Failed to fetch AQI:", e);
+  }
+}
+
+function displayAQI(data) {
+  const aqiText = ["Good", "Fair", "Moderate", "Poor", "Very Poor"];
+  const aqiValue = data.main.aqi;
+  const aqiLabel = aqiText[aqiValue - 1];
+
+  const aqiElem = document.querySelector('.air-index');
+  if (aqiElem) {
+    aqiElem.textContent = aqiLabel;
+    aqiElem.className = `air-index aqi-${aqiValue}`;
+  }
+
+  const components = data.components;
+  const pollutantKeys = [
+    "pm2_5", "pm10", "so2", "co", "no", "no2", "nh3", "o3"
+  ];
+
+  const h2s = document.querySelectorAll('.air-indices .item h2');
+
+  pollutantKeys.forEach((key, i) => {
+    const value = components[key];
+    const target = h2s[i];
+    if (target) {
+      target.textContent = value !== undefined ? value.toFixed(1) : "N/A";
+    }
+  });
+
+  // Debug logs to verify
+  console.log("AQI:", aqiLabel);
+  console.log("Components:", components);
+}
+
+
+
+
+    </script>
+
+
+
+
+
+
+</body>
+
+</html>
